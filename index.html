@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda da Barbearia</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Agenda da Barbearia</h1>
+      <p>Marque seu horário de forma rápida e receba lembretes automáticos.</p>
+      <div id="statusBox" class="status-box" aria-live="polite"></div>
+    </header>
+
+    <section class="card">
+      <h2>Novo agendamento</h2>
+      <form id="appointmentForm">
+        <label>
+          Nome do cliente
+          <input type="text" id="clientName" required placeholder="Ex: João Silva" />
+        </label>
+
+        <label>
+          Data e horário
+          <input type="datetime-local" id="appointmentDateTime" required />
+        </label>
+
+        <fieldset>
+          <legend>Serviços</legend>
+          <div class="services-grid">
+            <label><input type="checkbox" name="service" value="Cabelo" /> Cabelo</label>
+            <label><input type="checkbox" name="service" value="Barba" /> Barba</label>
+            <label><input type="checkbox" name="service" value="Pézinho" /> Pézinho</label>
+            <label><input type="checkbox" name="service" value="Sobrancelha" /> Sobrancelha</label>
+            <label><input type="checkbox" name="service" value="Hidratação" /> Hidratação</label>
+            <label><input type="checkbox" name="service" value="Pigmentação" /> Pigmentação</label>
+          </div>
+        </fieldset>
+
+        <button type="submit">Agendar</button>
+      </form>
+      <p class="helper-text">⚠️ Os lembretes usam notificação do navegador e funcionam melhor com a aba aberta.</p>
+    </section>
+
+    <section class="card">
+      <h2>Agendamentos</h2>
+      <ul id="appointmentsList" class="appointments-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
